@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad KHBAB | Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f8f6ff;
+      color: #2b2b2b;
+      line-height: 1.6;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #7b2ff7, #f107a3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #4a4a4a;
+      margin-left: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #7b2ff7;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      color: white;
+      background: linear-gradient(135deg, #7b2ff7, #f107a3, #ff8a00);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 750px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* PROFILE PICTURE CONTAINER */
+    .profile-circle {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 25px;
+      border-radius: 50%;
+      border: 5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      animation: float 3.5s ease-in-out infinite;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 8vw, 68px);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -1px;
+      animation: fadeUp 1s ease;
+    }
+
+    .hero h2 {
+      font-size: clamp(18px, 4vw, 26px);
+      font-weight: 500;
+      margin-bottom: 20px;
+      opacity: 0.95;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 35px;
+      opacity: 0.9;
+      animation: fadeUp 1.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* BUTTON */
+    .button {
+      display: inline-block;
+      padding: 15px 32px;
+      background: white;
+      color: #7b2ff7;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .button:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 40px;
+      color: #4c229e;
+    }
+
+    /* ABOUT */
+    .about {
+      text-align: center;
+      font-size: 18px;
+      max-width: 750px;
+      margin: auto;
+      color: #444;
+    }
+
+    .about p {
+      margin-bottom: 16px;
+    }
+
+    /* JOURNEY */
+    .journey {
+      background: linear-gradient(135deg, #ffffff, #f4efff);
+      border: 1px solid rgba(123, 47, 247, 0.1);
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(123, 47, 247, 0.05);
+    }
+
+    .journey h3 {
+      color: #f107a3;
+      font-size: 24px;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+      transition: all 0.3s ease;
+      border-top: 5px solid #7b2ff7;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 35px rgba(123, 47, 247, 0.12);
+    }
+
+    .card h3 {
+      color: #f107a3;
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    .emoji {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    /* SKILL BAR */
+    .skill {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .skill-name {
+      font-weight: 700;
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .skill-bar {
+      width: 100%;
+      height: 10px;
+      background: #eae6f5;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .python-progress {
+      width: 35%;
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #7b2ff7, #f107a3);
+      animation: progress 1.5s ease-out;
+    }
+
+    @keyframes progress {
+      from { width: 0; }
+      to { width: 35%; }
+    }
+
+    /* PROJECT */
+    .project {
+      background: linear-gradient(135deg, #6c35de, #f107a3);
+      color: white;
+      border-radius: 24px;
+      padding: 48px 24px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(108, 53, 222, 0.25);
+    }
+
+    .project h3 {
+      font-size: 26px;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    /* GOALS */
+    .goal-card {
+      border-top: 5px solid #ff8a00;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      font-size: 18px;
+      color: #555;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #18181b;
+      color: #a1a1aa;
+      font-size: 14px;
+    }
+
+    /* MOBILE RESPONSIEVNESS */
+    @media (max-width: 650px) {
+      nav {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav a {
+        margin: 0 6px;
+        font-size: 13px;
+      }
+
+      .hero {
+        min-height: 85vh;
+      }
+
+      section {
+        padding: 50px 18px;
+      }
+
+      .profile-circle {
+        width: 120px;
+        height: 120px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">Muhammad KHBAB</div>
+    <div>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#goals">Goals</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      
+      <!-- PROFILE PICTURE -->
+      <div class="profile-circle">
+        <img src="profile.jpg" alt="Muhammad KHBAB">
+      </div>
+
+      <h1>Muhammad KHBAB</h1>
+      <h2>Student • Python Learner • Future Tech Professional</h2>
+      <p>I'm an FSc Pre-Medical graduate exploring the exciting world of computers, programming, and technology.</p>
+      
+      <a href="#about" class="button">Explore My Journey ↓</a>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">About Me 👋</h2>
+    <div class="about">
+      <p>Hello! I'm Muhammad KHBAB, a student who has completed FSc Pre-Medical.</p>
+      <p>I'm now exploring computer-related fields and planning to pursue a computer science program for my higher education.</p>
+      <p>I'm currently learning Python and have built strong basics. I'm excited to keep learning and building step by step.</p>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section>
+    <h2 class="section-title">My Journey 🚀</h2>
+    <div class="journey">
+      <h3>From Pre-Medical to Technology</h3>
+      <p>My background started in Pre-Medical studies, but I developed a strong passion for computers and coding.</p>
+      <br>
+      <p>I am actively taking my first big steps into software development using Python, mastering the fundamental concepts piece by piece.</p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="section-title">My Skills 🧠</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="emoji">🐍</div>
+        <h3>Python</h3>
+        <p>Beginner level. Currently mastering core logic and algorithms.</p>
+        <div class="skill">
+          <div class="skill-name">Current Progress</div>
+          <div class="skill-bar">
+            <div class="python-progress"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="emoji">💡</div>
+        <h3>Continuous Learning</h3>
+        <p>Building strong problem-solving skills and exploring digital tools daily.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🎯</div>
+        <h3>Future Focus</h3>
+        <p>Expanding into full web development, software design, and databases.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="section-title">My Projects 💻</h2>
+    <div class="project">
+      <h3>Projects Coming Soon 🚀</h3>
+      <p>I'm practicing core programming. My first live Python scripts and web app projects will appear right here soon!</p>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section id="goals">
+    <h2 class="section-title">My Goals 🌟</h2>
+    <div class="cards">
+
+      <div class="card goal-card">
+        <div class="emoji">🎓</div>
+        <h3>Tech Education</h3>
+        <p>Enroll and excel in a formal computer science degree program.</p>
+      </div>
+
+      <div class="card goal-card">
+        <div class="emoji">🐍</div>
+        <h3>Master Python</h3>
+        <p>Build advanced projects using Python frameworks like Django or Flask.</p>
+      </div>
+
+      <div class="card goal-card">
+        <div class="emoji">🚀</div>
+        <h3>Build Solutions</h3>
+        <p>Turn ideas into real-world applications that help people solve problems.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact">
+    <h2 class="section-title">Let's Connect 🤝</h2>
+    <p>I'm always open to connecting with fellow learners and tech enthusiasts. More updates coming soon!</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Muhammad KHBAB • Built with HTML & CSS</p>
+  </footer>
+
+</body>
+</html>
