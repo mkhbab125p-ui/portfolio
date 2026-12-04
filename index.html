@@ -73,6 +73,41 @@
       white-space:nowrap;
     }
     .logo span { color:var(--purple); }
+
+    /* Animated neon ribbon behind the Personal Portfolio brand */
+    .logo-wrap {
+      position:relative; isolation:isolate; display:inline-flex; align-items:center;
+      justify-content:center; min-height:46px; padding:5px 12px; flex:0 0 auto;
+    }
+    /* Full-bleed, shorter neon wave: reaches both viewport edges */
+    .logo-wave {
+      position:absolute; z-index:-1; left:50%; top:50%;
+      width:100vw; height:58px; transform:translate(-50%,-50%);
+      pointer-events:none; opacity:.96; overflow:visible;
+    }
+    .logo-wave svg { width:100%; height:100%; overflow:visible; }
+    .wave-ribbon {
+      transform-origin:50% 50%;
+      animation:logoWaveSway 3.8s ease-in-out infinite alternate;
+    }
+    .wave-ribbon path:nth-child(2n) { animation:logoWaveRipple 2.6s ease-in-out infinite alternate; }
+    .wave-ribbon path:nth-child(2n+1) { animation:logoWaveRipple 3.3s ease-in-out infinite alternate-reverse; }
+    .logo-wrap .logo {
+      position:relative; z-index:1; text-shadow:0 2px 12px rgba(7,12,35,.95), 0 0 16px rgba(10,18,50,.9);
+    }
+    @keyframes logoWaveSway {
+      0% { transform:translate3d(-5px,2px,0) rotate(-2deg) scaleY(.92); }
+      50% { transform:translate3d(3px,-2px,0) rotate(1.5deg) scaleY(1.08); }
+      100% { transform:translate3d(6px,1px,0) rotate(-1deg) scaleY(.96); }
+    }
+    @keyframes logoWaveRipple {
+      from { transform:translateY(-4px) scaleY(.88); }
+      to { transform:translateY(4px) scaleY(1.12); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wave-ribbon, .wave-ribbon path { animation:none !important; }
+    }
+
     .nav-links { display:flex; flex-wrap:wrap; gap:7px; }
     .nav-links a {
       text-decoration:none; color:var(--muted); font-size:13px; font-weight:650;
@@ -182,6 +217,9 @@
     footer strong { color:#d9d4ff; }
     @media(max-width:760px) {
       nav { flex-direction:column; gap:9px; padding:12px 14px; }
+      .logo-wrap { min-height:42px; padding:4px 9px; }
+      .logo-wave { width:100vw; height:48px; }
+      .logo { font-size:18px; }
       .nav-links { justify-content:center; gap:2px; }
       .nav-links a { padding:7px 9px; font-size:12px; }
       .hero { min-height:auto; padding:65px 22px 55px; text-align:center; }
@@ -222,7 +260,31 @@
 <body>
   <div class="nav-wrap">
     <nav>
-      <div class="logo">Personal <span>Portfolio</span></div>
+      <div class="logo-wrap">
+        <div class="logo-wave" aria-hidden="true">
+          <svg viewBox="0 0 520 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoWaveGradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#287dff"/>
+                <stop offset=".48" stop-color="#d52bff"/>
+                <stop offset="1" stop-color="#19caff"/>
+              </linearGradient>
+              <filter id="logoWaveGlow" x="-30%" y="-80%" width="160%" height="260%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <g class="wave-ribbon" fill="none" stroke="url(#logoWaveGradient)" stroke-linecap="round" filter="url(#logoWaveGlow)">
+              <path d="M-18 55 C45 18 82 18 140 55 S235 92 292 55 S405 18 455 55 S535 92 538 48" stroke-width="2.7" opacity=".95"/>
+              <path d="M-18 55 C45 25 82 25 140 55 S235 85 292 55 S405 25 455 55 S535 85 538 48" stroke-width="1.8" opacity=".72"/>
+              <path d="M-18 55 C45 32 82 32 140 55 S235 78 292 55 S405 32 455 55 S535 78 538 48" stroke-width="1.4" opacity=".55"/>
+              <path d="M-18 55 C45 11 82 11 140 55 S235 99 292 55 S405 11 455 55 S535 99 538 48" stroke-width="1.2" opacity=".45"/>
+              <path d="M-18 55 C45 39 82 39 140 55 S235 71 292 55 S405 39 455 55 S535 71 538 48" stroke-width="1" opacity=".5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="logo">Personal <span>Portfolio</span></div>
+      </div>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#journey">Journey</a>
@@ -299,6 +361,29 @@
         <div class="emoji" aria-label="Learning"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17 31c0-4-7-7-7-15a14 14 0 1 1 28 0c0 8-7 11-7 15H17ZM18 36h12M20 41h8M24 3v4M5 16h4M39 16h4" stroke="#67D8FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h3>Continuous Learning</h3>
         <p>Building strong problem-solving skills and exploring digital tools daily.</p>
+      </div>
+      <div class="card">
+        <div class="emoji" aria-label="AI-assisted web development">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="8" width="36" height="27" rx="4" stroke="#67D8FF" stroke-width="2.8"/>
+            <path d="m16 18-5 4 5 4m16-8 5 4-5 4m-7-7-4 9" stroke="#A78BFA" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 41h12m-6-6v6" stroke="#67D8FF" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="m36 4 1.7 3.3L41 9l-3.3 1.7L36 14l-1.7-3.3L31 9l3.3-1.7L36 4Z" fill="#A78BFA"/>
+          </svg>
+        </div>
+        <h3>AI-Assisted Web Development</h3>
+        <p>Creating modern, responsive websites with AI tools by planning ideas, generating code, refining layouts and reviewing the results.</p>
+      </div>
+      <div class="card">
+        <div class="emoji" aria-label="Prompt engineering">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 10h32v23H22l-9 7v-7H8V10Z" stroke="#67D8FF" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M16 18h16M16 24h10" stroke="#A78BFA" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="m35 3 1.8 3.7L41 8.5l-4.2 1.8L35 14l-1.8-3.7L29 8.5l4.2-1.8L35 3Z" fill="#A78BFA"/>
+          </svg>
+        </div>
+        <h3>Prompt Engineering</h3>
+        <p>Writing clear prompts and instructions to guide AI tools toward useful designs, code and improvements.</p>
       </div>
       <div class="card">
         <div class="emoji" aria-label="Goals"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36Zm0 7a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 4 15-15m-7 0h7v7" stroke="#9B8AFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
